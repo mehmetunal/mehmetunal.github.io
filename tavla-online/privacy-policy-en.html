@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: 1 September 2026</p>
+  <p class="muted">Last updated: 29 November 2026</p>
 
   <p>
     <strong>Kral Tavla</strong> (“the app”, bundle / package:
@@ -39,9 +39,13 @@
     <li><strong>Ads (Google AdMob):</strong> Rewarded and interstitial ads may show at
       appropriate moments. No banners. AdMob may collect device identifiers and measurement
       data. Test ad units may be used in development.</li>
-    <li><strong>Purchases:</strong> A one-time No-Ads product may be purchased via App Store /
-      Google Play. Chips are not sold for real money; transactions are verified through the
-      stores. Card details are not stored in the app.</li>
+    <li><strong>Purchases and purchase history:</strong> Ad-Free Monthly subscription (as well as
+      legacy one-time Ad-Free entitlements) is offered via App Store / Google Play. Chips are not
+      sold for real money. Purchases are verified server-side (Google Apps Script) directly with
+      App Store / Google Play; transaction IDs, product, purchase date, store country, app version,
+      and device identifier (iOS <code>identifierForVendor</code> / Android ID; not an advertising
+      ID) are linked to your account for entitlement verification, refund handling, and fraud
+      prevention. Card details are never stored by the app or our servers.</li>
     <li><strong>Analytics / crashes:</strong> Firebase Analytics and Crashlytics may collect
       anonymous / aggregated events for diagnostics and improvement.</li>
   </ul>
@@ -54,7 +58,8 @@
 
   <h2>Third-party services</h2>
   <ul>
-    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> — Auth, Firestore, Messaging, Analytics, Crashlytics, Remote Config, Cloud Functions</li>
+    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> — Auth, Firestore, Messaging, Analytics, Crashlytics, Remote Config</li>
+    <li>Google Apps Script — server-side purchase verification and store notifications</li>
     <li><a href="https://policies.google.com/privacy">Google AdMob</a> — ads</li>
     <li>Apple App Store / Google Play — distribution and in-app purchases</li>
   </ul>
