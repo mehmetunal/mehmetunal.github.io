@@ -15,55 +15,71 @@
 </head>
 <body>
   <h1>Gizlilik Politikası</h1>
-  <p class="muted">Son güncelleme: 29 Kasım 2026</p>
+  <p class="muted">Son güncelleme: 2 Aralık 2026</p>
 
   <p>
-    <strong>Kral Tavla</strong> (“uygulama”, bundle / paket:
+    <strong>Kral Tavla</strong> (“uygulama”; Google Play'de “Tavla - Online Oyna”, bundle / paket:
     <code>com.tavlaonline.tavlaOnline</code> / <code>com.tavlaonline.tavla_online</code>),
     Mehmet Ünal tarafından geliştirilen ücretsiz bir mobil tavla oyunudur.
-    Misafir olarak bot maçı oynanabilir; canlı online özellikler için kullanıcı adı
-    ile Firebase Auth girişi kullanılır.
+    Misafir olarak bot maçı oynanabilir; online masa, arkadaşlar ve bulut profil için hesap gerekir.
   </p>
 
   <h2>Toplanan veriler</h2>
   <ul>
-    <li><strong>Hesap (Firebase Auth):</strong> Kullanıcı adı ve şifreyle hesap; online masa,
-      arkadaşlar ve bulut profil için gereklidir. Misafir oturumu yalnızca cihazda tutulur.</li>
-    <li><strong>Profil (Firestore):</strong> Görünen ad, avatar, çip bakiyesi, satın alma /
-      No-Ads durumu, arkadaş ilişkileri ve liderlik için kullanılan skor / Elo alanları.</li>
-    <li><strong>Oyun verileri (Firestore):</strong> Açık masa listesi, oyuncu durumları,
-      genel masa / oyun durumu ve kısa süreli smile reaksiyonları.</li>
-    <li><strong>Push (FCM):</strong> Bildirim izni verilirse cihaz token’ı saklanabilir
-      (davet / sosyal bildirimler).</li>
-    <li><strong>Yerel ayarlar:</strong> Tercihler ve misafir profili cihazda saklanabilir
-      (SharedPreferences).</li>
-    <li><strong>Reklamlar (Google AdMob):</strong> Ödüllü ve geçiş (interstitial) reklamları
-      uygun anlarda gösterilebilir. Banner yoktur. AdMob cihaz tanımlayıcıları ve ölçüm
-      verisi toplayabilir. Geliştirmede test birimleri kullanılabilir.</li>
-    <li><strong>Satın almalar ve satın alma geçmişi:</strong> Reklamsız Aylık abonelik (ve önceki
-      sürümlerde edinilen süresiz Reklamsız hakları) App Store üzerinden sunulur.
-      Çipler gerçek parayla satılmaz. Satın alma işlemleri sunucu tarafında (Google Apps Script)
-      App Store ile doğrulanır; doğrulama, hak eşleştirmesi, iade takibi ve kötüye
-      kullanımın önlenmesi amacıyla işlem kimlikleri, ürün, tarih, mağaza ülkesi, uygulama sürümü
-      ve cihaz kimliği (iOS <code>identifierForVendor</code> / Android cihaz kimliği; reklam
-      kimliği değildir) hesap kimliğinizle ilişkilendirilerek saklanır. Kart bilgisi uygulamada
-      veya sunucularımızda tutulmaz.</li>
-    <li><strong>Analitik / çökme:</strong> Firebase Analytics ve Crashlytics tanı ve
-      iyileştirme için anonim / toplu olaylar toplayabilir.</li>
+    <li><strong>Hesap:</strong> Kullanıcı adı ve şifre ya da Google / Apple ile giriş.
+      Google / Apple girişinde ad, e-posta adresi (Apple'da gizli e-posta olabilir) ve
+      hesap kimliği sunucumuza iletilir. Şifreler yalnızca karma (hash) olarak saklanır.</li>
+    <li><strong>Profil ve oyun verileri:</strong> Görünen ad, avatar, çip bakiyesi, Elo / puan,
+      istatistik, maç geçmişi, arkadaşlar, arkadaşlık istekleri, oyun davetleri ve açık masalar.</li>
+    <li><strong>Maç içi sohbet ve şikayetler:</strong> Online maçta rakibinize yazdığınız kısa mesajlar
+      (küfür filtresinden geçer) maç masasıyla birlikte tutulur. Bir oyuncuyu şikayet ederseniz
+      şikayet nedeni ve açıklamanız saklanır. Uygulama içinden gönderdiğiniz öneriler saklanır.</li>
+    <li><strong>Cihaz ve uygulama bilgisi:</strong> Uygulamanın ürettiği rastgele bir cihaz kimliği,
+      platform (iOS / Android) ve uygulama sürümü; oturum güvenliği ve sürüm desteği için.
+      Bildirim izni verirseniz bildirim jetonu (Firebase Cloud Messaging).</li>
+    <li><strong>Satın almalar:</strong> Reklamsız Aylık abonelik (ve önceki sürümlerde edinilen süresiz
+      Reklamsız hakları) şu an yalnızca App Store üzerinden sunulur; Android sürümünde gerçek parayla
+      satın alma yoktur. Çipler gerçek parayla satılmaz. Satın alma sunucu tarafında mağazadan doğrulanır;
+      işlem numarası, ürün, tarih, ortam, mağaza ülkesi, uygulama sürümü ve cihaz kimliği
+      (iOS <code>identifierForVendor</code>; reklam kimliği değildir) hesabınızla ilişkilendirilerek saklanır.
+      Kart bilgisi uygulamada veya sunucularımızda tutulmaz.</li>
+    <li><strong>Reklamlar:</strong> Google AdMob ve aracılık ortakları Unity Ads ve ironSource (Unity LevelPlay)
+      ödüllü ve geçiş reklamları gösterir. Bu hizmetler reklam kimliği gibi cihaz tanımlayıcılarını,
+      IP adresinden çıkarılan yaklaşık konumu, reklam etkileşimlerini ve tanı verilerini toplar;
+      reklam gösterimi, ölçümü ve dolandırıcılığı önleme için kullanır. Gereken bölgelerde izin formu
+      gösterilir; tercihinizi Ayarlar'daki gizlilik seçeneklerinden değiştirebilirsiniz.</li>
+    <li><strong>Analitik ve çökme raporları:</strong> Firebase Analytics uygulama içi etkileşimleri,
+      Firebase Crashlytics kilitlenme ve tanı verilerini toplar.</li>
+    <li><strong>Yerel ayarlar:</strong> Tercihler, oturum jetonları ve misafir profili cihazda saklanır.</li>
   </ul>
 
   <h2>Toplanmayan veriler</h2>
   <ul>
-    <li>Konum, kamera, mikrofon veya kişi listesi erişimi yoktur.</li>
-    <li>Serbest metin sohbeti toplanmaz; sosyal iletişim smile / hediye odaklıdır.</li>
+    <li>Kesin (GPS) konum, kamera, mikrofon, fotoğraf veya kişi listesi erişimi yoktur.</li>
   </ul>
+
+  <h2>Aktarım ve paylaşım</h2>
+  <p>
+    Tüm veriler şifreli bağlantı (HTTPS) ile aktarılır. Verileriniz satılmaz. Reklam ortakları
+    (Google AdMob, Unity Ads, ironSource) yukarıdaki reklam verilerini kendi politikalarına göre işler.
+  </p>
 
   <h2>Üçüncü taraf hizmetler</h2>
   <ul>
-    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> — Auth, Firestore, Messaging, Analytics, Crashlytics, Remote Config</li>
-    <li>Google Apps Script — sunucu taraflı satın alma doğrulama ve mağaza bildirimleri</li>
+    <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a> — Cloud Messaging, Analytics, Crashlytics</li>
     <li><a href="https://policies.google.com/privacy">Google AdMob</a> — reklam sunumu</li>
-    <li>Apple App Store — uygulama dağıtımı ve uygulama içi satın alma</li>
+    <li><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads ve ironSource (Unity LevelPlay)</a> — reklam aracılığı</li>
+    <li>Google ile giriş, Apple ile giriş — hesap doğrulama</li>
+    <li>Apple App Store — uygulama içi satın alma</li>
+  </ul>
+
+  <h2>Saklama süreleri</h2>
+  <ul>
+    <li>Hesap, profil ve sosyal veriler: hesabınız silinene kadar.</li>
+    <li>Maç masaları ve maç sohbeti: masa kapandıktan sonra en geç 1 gün.</li>
+    <li>Satın alma kayıtları: iade, vergi / muhasebe ve dolandırıcılığı önleme için süresiz tutulur;
+      hesap silindiğinde hesabınızdan ayrılır ve anonim bir kimlikle saklanır.</li>
+    <li>Firebase Analytics: en fazla 14 ay. Crashlytics kilitlenme raporları: 90 gün.</li>
   </ul>
 
   <h2>Çocuklar</h2>
@@ -71,9 +87,8 @@
 
   <h2>Veri silme</h2>
   <p>
-    Yerel veriler uygulamayı kaldırarak silinebilir. Hesap / bulut veri silme talepleri
-    için ayarlardan ilgili seçeneği kullanabilir veya e-posta ile iletişime geçebilirsiniz.
-    Adımlar: <a href="delete-account.html">Hesap ve veri silme</a>.
+    Yerel veriler uygulamayı kaldırarak silinebilir. Hesabınızı ve bulut verilerinizi silmek için:
+    <a href="delete-account.html">Hesap ve veri silme</a>.
   </p>
 
   <h2>Değişiklikler</h2>
