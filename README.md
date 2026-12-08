@@ -36,7 +36,7 @@ Tüm URL'ler: [store-urls.html](store-urls.html)
 | Gizlilik (TR) | https://mehmetunal.github.io/tavla-online/privacy-policy.html |
 | Privacy (EN) | https://mehmetunal.github.io/tavla-online/privacy-policy-en.html |
 
-## Batak: Koz Kralı
+## Batak Online: Koz Kralı
 
 | Alan | URL |
 |------|-----|
