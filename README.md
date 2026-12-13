@@ -221,3 +221,13 @@ Ana sayfa katalogunda (#yogapil, #satranc-online, #trimango, #b2b, #tripay, #ato
 cd /Users/mehmet/Project/mehmetunal.github.io
 ./deploy.sh
 ```
+
+## Klondike Solitaire
+
+| Alan | URL |
+|------|-----|
+| Marketing (EN) | https://mehmetunal.github.io/klondike-solitaire/index-en.html |
+| Pazarlama (TR) | https://mehmetunal.github.io/klondike-solitaire/ |
+| Support / Destek | https://mehmetunal.github.io/klondike-solitaire/issues/ |
+| Privacy (EN) | https://mehmetunal.github.io/klondike-solitaire/privacy-policy-en.html |
+| Gizlilik (TR) | https://mehmetunal.github.io/klondike-solitaire/privacy-policy.html |
